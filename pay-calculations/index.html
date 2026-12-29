@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How ShiftPay calculates pay</title>
-<meta name="description" content="The conventions ShiftPay uses for breaks, elapsed time and daylight saving, overtime, differentials, rate changes, rounding, currencies, pay periods, paydays, take-home estimates, and rotations.">
+<title>How Payday Proof calculates pay</title>
+<meta name="description" content="The conventions Payday Proof uses for breaks, elapsed time and daylight saving, overtime, differentials, rate changes, rounding, currencies, pay periods, paydays, take-home estimates, and rotations.">
 <style>
 :root {
   color-scheme: light dark;
@@ -93,7 +93,7 @@ footer.site p { margin: 0; }
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="../">ShiftPay</a>
+    <a class="brand" href="../">Payday Proof</a>
     <nav aria-label="Site">
       <ul>
         <li><a href="../">Home</a></li>
@@ -105,8 +105,8 @@ footer.site p { margin: 0; }
   </div>
 </header>
 <main id="main" class="wrap">
-  <h1>How ShiftPay calculates pay</h1>
-  <p class="lede">ShiftPay shows gross-pay estimates based on the jobs, shifts, and rules you configure. They are estimates, not payroll, legal, or tax advice, and no jurisdiction’s rules are silently applied.</p>
+  <h1>How Payday Proof calculates pay</h1>
+  <p class="lede">Payday Proof shows gross-pay estimates based on the jobs, shifts, and rules you configure. They are estimates, not payroll, legal, or tax advice, and no jurisdiction’s rules are silently applied.</p>
   <p>This page explains the conventions behind those estimates so you can compare them with your employer’s policies. Ask your payroll contact when a policy is unclear.</p>
 
   <nav class="toc" aria-labelledby="toc-heading">
@@ -124,18 +124,18 @@ footer.site p { margin: 0; }
 
   <h2 id="time-and-breaks">Shift times, breaks, and actual hours</h2>
   <ul>
-    <li>Each shift has scheduled start and end times and, optionally, separate actual clock-in and clock-out times. Estimates use actual times when they are present, without changing your schedule. If you enter only one actual time, ShiftPay uses the scheduled time for the other and shows a warning. Actual-hour totals require both actual times.</li>
+    <li>Each shift has scheduled start and end times and, optionally, separate actual clock-in and clock-out times. Estimates use actual times when they are present, without changing your schedule. If you enter only one actual time, Payday Proof uses the scheduled time for the other and shows a warning. Actual-hour totals require both actual times.</li>
     <li>Paid time is real elapsed time, measured to the millisecond. An eight-hour shift by the wall clock that crosses the spring daylight-saving change can contain seven paid hours; across the fall change it can contain nine. No imaginary hours are added or removed.</li>
-    <li><strong>Unpaid breaks are subtracted from the end of the effective shift.</strong> ShiftPay records how long a break lasted, not exactly when it happened, so it uses this fixed convention. It affects differential pay and how hours are split at midnight. If your employer places breaks differently, compare ShiftPay’s estimates with your actual payroll. Paid breaks need no deduction.</li>
+    <li><strong>Unpaid breaks are subtracted from the end of the effective shift.</strong> Payday Proof records how long a break lasted, not exactly when it happened, so it uses this fixed convention. It affects differential pay and how hours are split at midnight. If your employer places breaks differently, compare Payday Proof’s estimates with your actual payroll. Paid breaks need no deduction.</li>
     <li>Rotation shift lengths follow your local wall clock. A 19:00–07:00 rotation keeps those local clock times across daylight-saving changes. When a clock time occurs twice, the first occurrence is used; when a time doesn’t exist because the clocks jump forward, it moves later while keeping its minutes. Pay still uses the actual elapsed time.</li>
     <li>Shifts longer than 24 hours are supported and are split across dates.</li>
     <li>Some entries are left out of estimates and shown with a warning: shifts with a negative duration, a negative or excessive break, a missing job, or an invalid hourly rate, and shifts longer than 366 elapsed days. Cancelled shifts are also left out.</li>
-    <li>A shift record that appears more than once is counted only once, with a warning. Overlapping shifts for the same job are both counted and flagged for your review; ShiftPay never silently assumes that legitimate on-call or simultaneous entries are duplicates.</li>
+    <li>A shift record that appears more than once is counted only once, with a warning. Overlapping shifts for the same job are both counted and flagged for your review; Payday Proof never silently assumes that legitimate on-call or simultaneous entries are duplicates.</li>
   </ul>
 
   <h2 id="overtime">Overtime and double time</h2>
   <p>Overtime rules belong to each job, and jobs never share overtime counters. Each job’s configured time zone and workweek starting day determine its daily and weekly boundaries, regardless of where your phone currently is.</p>
-  <p>ShiftPay works through your hours in this order:</p>
+  <p>Payday Proof works through your hours in this order:</p>
   <ol>
     <li>Each shift is split at local midnight, differential boundaries, daylight-saving transitions, and report boundaries.</li>
     <li>The pieces are processed in time order, then split again wherever a daily or weekly overtime or double-time threshold is reached.</li>
@@ -143,7 +143,7 @@ footer.site p { margin: 0; }
     <li>The highest tier reached applies. Daily and weekly overtime never multiply together. Double time always pays at least the overtime multiplier, so a mistaken double-time setting can’t reduce pay.</li>
     <li>By default, overtime is 1.5 times the base rate after 40 hours per workweek. Daily overtime and double time are off until you configure them. A threshold counts as reached at exactly its value: a threshold of zero makes every eligible hour overtime, and a shift ending exactly at a threshold has no hours beyond it.</li>
   </ol>
-  <p class="note">This overtime approach and its defaults are a documented, configurable convention, <strong>not</strong> a universal labor-law implementation. Enter the rules that apply to your work. Some contracts exclude daily overtime from weekly totals or use other regular-rate calculations; ShiftPay does not apply those conventions automatically.</p>
+  <p class="note">This overtime approach and its defaults are a documented, configurable convention, <strong>not</strong> a universal labor-law implementation. Enter the rules that apply to your work. Some contracts exclude daily overtime from weekly totals or use other regular-rate calculations; Payday Proof does not apply those conventions automatically.</p>
 
   <h2 id="differentials">Differentials and how pay is combined</h2>
   <p>A shift’s rate override, when set, replaces its job’s base rate. Fixed hourly premiums and percentage premiums are calculated independently, then added. Percentages are percentage points: 10 means 10% of the base rate.</p>
@@ -154,16 +154,16 @@ footer.site p { margin: 0; }
     <p><strong>Gross pay</strong> = base pay + premium pay</p>
   </div>
   <p>Percentage premiums do not compound with each other. By default, fixed and percentage premiums do not receive overtime multipliers. If you set Overtime applies to: Base + differentials, premium pay is also multiplied by the overtime multiplier that applies.</p>
-  <p>A differential can match calendar weekdays, a local clock window (including overnight windows), and shift modifiers, where a shift with any one of the selected modifiers qualifies. All configured criteria must match. Weekday checks apply to each worked portion of a shift, not just the day it starts. Holiday premiums require a holiday modifier to be configured; ShiftPay does not assume any holiday calendar. Differential overrides on a shift replace the job’s list, and an empty override list means no premiums for that shift.</p>
+  <p>A differential can match calendar weekdays, a local clock window (including overnight windows), and shift modifiers, where a shift with any one of the selected modifiers qualifies. All configured criteria must match. Weekday checks apply to each worked portion of a shift, not just the day it starts. Holiday premiums require a holiday modifier to be configured; Payday Proof does not assume any holiday calendar. Differential overrides on a shift replace the job’s list, and an empty override list means no premiums for that shift.</p>
 
   <h2 id="rate-changes">Rate changes and earlier shifts</h2>
-  <p>When you change a job’s base rate, pay rules, currency, or time zone, ShiftPay saves the previous configuration so earlier shifts keep using it. The moment you save the change, as shown by your device clock, becomes the cutoff. Future shifts use the new configuration.</p>
+  <p>When you change a job’s base rate, pay rules, currency, or time zone, Payday Proof saves the previous configuration so earlier shifts keep using it. The moment you save the change, as shown by your device clock, becomes the cutoff. Future shifts use the new configuration.</p>
   <ul>
     <li>A shift uses the configuration in effect at its effective start for the entire shift, including an overnight shift that spans the change. Edit that occurrence if your employer uses another convention.</li>
     <li>Explicit rate and differential overrides on a shift always take precedence.</li>
     <li>Saving several times at the same cutoff keeps the original earlier configuration rather than recording intermediate rates.</li>
     <li>If the device clock moved backward between two saves, the second save records nothing new, and earlier shifts keep the original configuration. If a change was saved while the device clock was set ahead, the true change time can’t be recovered, so affected shifts may need explicit overrides.</li>
-    <li>Older or imported records can already contain several saved configurations for the same job and cutoff. Those records don’t show the order in which they were saved, so the original earlier configuration can’t be reliably reconstructed. ShiftPay resolves them in a consistent order, but it doesn’t claim that order is the save order or invent recovered history. Estimates based on such history may need explicit shift overrides checked against your own records.</li>
+    <li>Older or imported records can already contain several saved configurations for the same job and cutoff. Those records don’t show the order in which they were saved, so the original earlier configuration can’t be reliably reconstructed. Payday Proof resolves them in a consistent order, but it doesn’t claim that order is the save order or invent recovered history. Estimates based on such history may need explicit shift overrides checked against your own records.</li>
     <li>Opening the shift editor never turns historical values into overrides; editing keeps your original override choices. Moving or duplicating a shift looks up its configuration again using its new date and job. Duplicating a shift to the next day keeps its local clock time across daylight-saving changes.</li>
     <li>Saved earlier configurations are handled like your other records for backups, deletion, and private iCloud synchronization.</li>
   </ul>
@@ -171,7 +171,7 @@ footer.site p { margin: 0; }
   <h2 id="rounding">Rounding, reports, and currencies</h2>
   <ul>
     <li>Rates, multipliers, hours, and money are calculated with decimal arithmetic. Elapsed time is converted to whole milliseconds before any money is calculated.</li>
-    <li>ShiftPay adds up unrounded values, then rounds each shift’s regular, overtime, and differential amounts once, rounding halves up, to the currency’s smallest unit. For example, Japanese yen (JPY) uses zero decimal places and Kuwaiti dinar (KWD) uses three. Total gross pay is the sum of those rounded amounts.</li>
+    <li>Payday Proof adds up unrounded values, then rounds each shift’s regular, overtime, and differential amounts once, rounding halves up, to the currency’s smallest unit. For example, Japanese yen (JPY) uses zero decimal places and Kuwaiti dinar (KWD) uses three. Total gross pay is the sum of those rounded amounts.</li>
     <li>Regular pay is the full pay for regular hours. Overtime pay includes the full base pay for overtime and double-time hours, not just the extra. The overtime premium is only the extra above straight base pay. Differential pay is kept separate.</li>
     <li>Report periods include their start and exclude their end. A shift that crosses midnight contributes the matching worked portions to each period.</li>
     <li>Amounts are rounded within each report, so separately rounded daily reports may differ by a cent from a report for the whole period. Payroll systems also vary in how they round.</li>
@@ -199,7 +199,7 @@ footer.site p { margin: 0; }
     <li>Schedules are calculated for at most ten years at a time as a safeguard; normal views cover a month or a reporting period.</li>
   </ul>
 
-  <p>For help comparing an estimate with a paycheck, see <a href="../support/">ShiftPay support</a> or email <a href="mailto:bkam@deliciouswines.org">bkam@deliciouswines.org</a>.</p>
+  <p>For help comparing an estimate with a paycheck, see <a href="../support/">Payday Proof support</a> or email <a href="mailto:bkam@deliciouswines.org">bkam@deliciouswines.org</a>.</p>
 </main>
 <footer class="site">
   <div class="wrap">
